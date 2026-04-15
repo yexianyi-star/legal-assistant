@@ -1,0 +1,14 @@
+# 依赖更新：对 pom.xml 与 frontend/package.json 定期开 PR（需在仓库 Settings → Code security 中允许 Dependabot）
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

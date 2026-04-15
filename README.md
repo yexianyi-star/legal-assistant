@@ -4,6 +4,8 @@
 
 推送至 `main` 时，GitHub Actions 会执行后端 `mvn test` 与前端 `npm run build`（配置见 `.github/workflows/ci.yml`）。
 
+依赖版本由 **Dependabot** 每周检查并可为 `pom.xml` / `frontend` 发起更新 PR（见 `.github/dependabot.yml`；若仓库未开启 Dependabot，请在 GitHub **Settings → Code security** 中启用）。
+
 ## 前置
 
 - JDK 17、Maven、Node.js（npm）
