@@ -1,4 +1,5 @@
 # 依赖更新：对 pom.xml 与 frontend/package.json 定期开 PR（需在仓库 Settings → Code security 中允许 Dependabot）
+# 以下依赖的「主版本」升级破坏性大，需人工改代码后再升；Dependabot 仅提 patch/minor PR
 version: 2
 updates:
   - package-ecosystem: maven
@@ -6,9 +7,19 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dev.langchain4j:langchain4j-bom"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-vue"
+        update-types: ["version-update:semver-major"]
