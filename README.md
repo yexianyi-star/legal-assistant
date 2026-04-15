@@ -1,5 +1,9 @@
 # 法律智能助手（最小可运行）
 
+[![CI](https://github.com/yexianyi-star/legal-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yexianyi-star/legal-assistant/actions)
+
+推送至 `main` 时，GitHub Actions 会执行 `mvn test`（配置见 `.github/workflows/ci.yml`）。
+
 ## 前置
 
 - JDK 17、Maven、Node.js（npm）
