@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: legal-assistant
+
+# 零付费本机推理：Ollama（模型名与 ollama pull 一致，勿写死付费云厂商端点）
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: qwen2.5:7b
+      timeout: 120s
+    embedding-model:
+      base-url: http://localhost:11434
+      model-name: nomic-embed-text
+      timeout: 120s
+
+# 可选：Neo4j 事理图谱（VirtualBox 虚拟机内自管库示例见 docs/环境配置-VirtualBox与Neo4j.md）
+# 启用前请在虚拟机启动 Neo4j，并将 password 改为 Browser 中已修改后的 neo4j 用户密码
+# RAG：法规片段 JSON（classpath: 或 file:），字段 id / title / text —— 对齐 US-201 可配置入口
+# top-k：1～100；min-score：0～1 —— 对齐 US-301～302，非法值启动失败
+# bootstrap-enabled：false 时跳过启动灌库（向量库为空）
+# max-question-length：咨询问题最大字数（100～50000），与 /api/health 返回字段一致
+legal:
+  api:
+    max-question-length: 4000
+  rag:
+    knowledge-resource: classpath:rag/sample-laws.json
+    top-k: 4
+    min-score: 0.32
+    bootstrap-enabled: true
+  neo4j:
+    enabled: false
+    uri: bolt://192.168.56.102:7687
+    username: neo4j
+    password: changeme

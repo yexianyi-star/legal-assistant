@@ -1,0 +1,32 @@
+package com.legalassistant.web;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.legalassistant.config.LegalApiProperties;
+import com.legalassistant.graph.Neo4jProperties;
+
+@WebMvcTest(HealthController.class)
+@EnableConfigurationProperties({Neo4jProperties.class, LegalApiProperties.class})
+class HealthControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void healthReturnsUp() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.service").value("legal-assistant"))
+                .andExpect(jsonPath("$.neo4jEnabled").value(false))
+                .andExpect(jsonPath("$.maxQuestionLength").value(4000));
+    }
+}

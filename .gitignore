@@ -1,0 +1,10 @@
+/target/
+# 本地 Spring 配置覆盖（如 Neo4j 密码），勿提交仓库
+**/application-local.yml
+/frontend/node_modules/
+/frontend/dist/
+/.idea/
+*.iml
+/.classpath
+/.project
+/.settings/
