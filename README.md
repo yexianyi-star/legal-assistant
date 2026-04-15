@@ -1,5 +1,7 @@
 # 法律智能助手（最小可运行）
 
+> **原则**：功能与验收以 `docs/` 需求文档为准，**坚持最小实现**——不做需求未写明之事；细则见 **`docs/project-context.md` §10.7**。`.github` 下 CI/Dependabot 等为既有配置，**不属于 PRD 范围**，接续开发不必围绕其扩展。
+
 [![CI](https://github.com/yexianyi-star/legal-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yexianyi-star/legal-assistant/actions)
 
 推送至 `main` 时，GitHub Actions 会执行后端 `mvn test` 与前端 `npm run build`（配置见 `.github/workflows/ci.yml`）。
