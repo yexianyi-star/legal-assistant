@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yexianyi-star/legal-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yexianyi-star/legal-assistant/actions)
 
-推送至 `main` 时，GitHub Actions 会执行 `mvn test`（配置见 `.github/workflows/ci.yml`）。
+推送至 `main` 时，GitHub Actions 会执行后端 `mvn test` 与前端 `npm run build`（配置见 `.github/workflows/ci.yml`）。
 
 ## 前置
 
