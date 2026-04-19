@@ -1,5 +1,7 @@
 package com.legalassistant.web;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,9 +24,15 @@ public class RagStatusController {
 
     @GetMapping("/rag/status")
     public RagStatusResponse status() {
+        int resourceCount = 1 + ragProperties.getAdditionalKnowledgeResources().size();
+        List<String> additional = List.copyOf(ragProperties.getAdditionalKnowledgeResources());
         return new RagStatusResponse(
                 ragProperties.getKnowledgeResource(),
                 ragBootstrapState.getFragmentCount(),
-                ragProperties.isBootstrapEnabled());
+                ragProperties.isBootstrapEnabled(),
+                resourceCount,
+                additional,
+                ragProperties.getEmbeddingStoreFile(),
+                ragBootstrapState.getBootstrapError());
     }
 }

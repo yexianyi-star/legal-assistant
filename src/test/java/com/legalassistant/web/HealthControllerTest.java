@@ -12,9 +12,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.legalassistant.config.LegalApiProperties;
 import com.legalassistant.graph.Neo4jProperties;
+import com.legalassistant.rag.LegalRagProperties;
 
 @WebMvcTest(HealthController.class)
-@EnableConfigurationProperties({Neo4jProperties.class, LegalApiProperties.class})
+@EnableConfigurationProperties({Neo4jProperties.class, LegalApiProperties.class, LegalRagProperties.class})
 class HealthControllerTest {
 
     @Autowired
@@ -27,6 +28,8 @@ class HealthControllerTest {
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.service").value("legal-assistant"))
                 .andExpect(jsonPath("$.neo4jEnabled").value(false))
-                .andExpect(jsonPath("$.maxQuestionLength").value(4000));
+                .andExpect(jsonPath("$.maxQuestionLength").value(4000))
+                .andExpect(jsonPath("$.ragTopK").value(4))
+                .andExpect(jsonPath("$.ragMinScore").value(0.32));
     }
 }

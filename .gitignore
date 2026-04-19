@@ -1,7 +1,11 @@
 /target/
+# 本地持久化的 RAG 向量索引与条数旁路文件
+/data/
+*.fragcount
 # 本地 Spring 配置覆盖（如 Neo4j 密码），勿提交仓库
 **/application-local.yml
 /frontend/node_modules/
+/frontend/.vite/
 /frontend/dist/
 /.idea/
 *.iml

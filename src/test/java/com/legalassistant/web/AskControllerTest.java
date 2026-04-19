@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -37,17 +38,23 @@ class AskControllerTest {
     void askReturnsStructuredBody() throws Exception {
         when(legalAnswerService.answer(eq("试用期最长多久？")))
                 .thenReturn(new AskResponse(
+                        "试用期最长多久？",
                         "说明",
                         List.of(new CitationItem("law-labor-19", "《劳动合同法》第十九条", "片段")),
-                        "初步分析"));
+                        "初步分析",
+                        "- 法条 law-labor-19 《劳动合同法》第十九条",
+                        Instant.parse("2026-01-15T08:00:00Z")));
 
         mockMvc.perform(post("/api/ask")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"试用期最长多久？\"}"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.question").value("试用期最长多久？"))
                 .andExpect(jsonPath("$.answer").value("说明"))
                 .andExpect(jsonPath("$.preliminaryAnalysis").value("初步分析"))
-                .andExpect(jsonPath("$.citations[0].id").value("law-labor-19"));
+                .andExpect(jsonPath("$.graphSummary").value("- 法条 law-labor-19 《劳动合同法》第十九条"))
+                .andExpect(jsonPath("$.citations[0].id").value("law-labor-19"))
+                .andExpect(jsonPath("$.answeredAt").value("2026-01-15T08:00:00Z"));
     }
 
     @Test

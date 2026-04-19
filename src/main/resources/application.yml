@@ -21,16 +21,20 @@ langchain4j:
 # 启用前请在虚拟机启动 Neo4j，并将 password 改为 Browser 中已修改后的 neo4j 用户密码
 # RAG：法规片段 JSON（classpath: 或 file:），字段 id / title / text —— 对齐 US-201 可配置入口
 # top-k：1～100；min-score：0～1 —— 对齐 US-301～302，非法值启动失败
-# bootstrap-enabled：false 时跳过启动灌库（向量库为空）
+# bootstrap-enabled：true 时启动嵌入灌库；false 且 embedding-store-file 与 .fragcount 已存在则从磁盘加载（免嵌入）
 # max-question-length：咨询问题最大字数（100～50000），与 /api/health 返回字段一致
 legal:
   api:
     max-question-length: 4000
   rag:
     knowledge-resource: classpath:rag/sample-laws.json
+    # 可选：分文件维护附加法规片段，按顺序合并，重复 id 会被跳过
+    additional-knowledge-resources: []
     top-k: 4
     min-score: 0.32
-    bootstrap-enabled: true
+    # 开发默认从磁盘加载已有索引（需先有 data/legal-embeddings.json 与 .fragcount）；改法规或首次部署见 docs/project-context.md §5.3
+    bootstrap-enabled: false
+    embedding-store-file: data/legal-embeddings.json
   neo4j:
     enabled: false
     uri: bolt://192.168.56.102:7687

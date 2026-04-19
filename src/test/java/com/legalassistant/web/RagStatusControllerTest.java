@@ -28,11 +28,17 @@ class RagStatusControllerTest {
     @Test
     void statusReturnsResourceAndCount() throws Exception {
         when(ragBootstrapState.getFragmentCount()).thenReturn(5);
+        when(ragBootstrapState.getBootstrapError()).thenReturn("");
 
         mockMvc.perform(get("/api/rag/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.knowledgeResource").value("classpath:rag/sample-laws.json"))
                 .andExpect(jsonPath("$.fragmentCount").value(5))
-                .andExpect(jsonPath("$.bootstrapEnabled").value(true));
+                .andExpect(jsonPath("$.bootstrapEnabled").value(false))
+                .andExpect(jsonPath("$.resourceCount").value(1))
+                .andExpect(jsonPath("$.additionalKnowledgeResources").isArray())
+                .andExpect(jsonPath("$.additionalKnowledgeResources.length()").value(0))
+                .andExpect(jsonPath("$.embeddingStoreFile").value("data/legal-embeddings.json"))
+                .andExpect(jsonPath("$.bootstrapError").value(""));
     }
 }
