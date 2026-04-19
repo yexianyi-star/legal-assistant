@@ -44,7 +44,7 @@ sections_completed:
 | **RAG 本地数据** | `data/legal-embeddings.json`、`.fragcount` 在 **`.gitignore`**，**不提交**。新克隆无 `data/` 时需灌库或拷贝，见 **§5.3**。 |
 | **零付费推理** | 嵌入与聊天须为 **Ollama 等可配置零付费路径**；勿将未约定的付费云作为唯一依赖。 |
 | **前端入口** | 业务 UI 集中在 **`frontend/src/App.vue`**（单页）；开发时 **`/api` 走 Vite 代理** 到后端，见 **`frontend/vite.config.js`**。 |
-| **交付前自检** | 后端：**`mvn test`**；涉及前端变更：**`cd frontend && npm run build`**（与 GitHub Actions 一致）。 |
+| **交付前自检** | 后端：在根目录（示例 **`D:\legal-assistant`**）执行 **`mvn test`**；涉及前端变更：**`cd D:\legal-assistant\frontend && npm run build`**（与 GitHub Actions 一致）。 |
 | **主按钮可访问名** | 「提交问题」按钮**不要**写死冗长 `aria-label`，以免覆盖加载态可见文案「提交中…」。 |
 
 ---
@@ -56,8 +56,8 @@ sections_completed:
 | **新接手后端** | §1 概述 → §3 当前状况 → §5 配置与 §5.3 RAG 策略 → §4 后端模块 → §6 API → §10 排障 |
 | **新接手前端** | §1 → §3 → §7 前端 → §6 API 契约 → §5（CORS/代理在 `frontend/vite.config.js`） |
 | **AI 代理 / 快速改代码** | **§0** → §9 强制规则 → §3.4 前端迭代清单 → §7 |
-| **要部署到另一台机器** | §5.3（RAG 灌库 vs 磁盘加载）→ `README.md` → `docs/环境配置-VirtualBox与Neo4j.md`（若用 Neo4j） |
-| **只跑通项目** | 下文 **§1.3 十分钟跑通** |
+| **要部署到另一台机器** | §5.3（RAG 灌库 vs 磁盘加载）→ `README.md` → `docs/部署指南-零基础.md` → `docs/环境配置-VirtualBox与Neo4j.md`（若用 Neo4j） |
+| **只跑通项目** | 仓库根目录 **`启动方式.txt`** 或下文 **§1.3 十分钟跑通** |
 
 ---
 
@@ -70,7 +70,7 @@ sections_completed:
 | 能力 | 说明 |
 |---|---|
 | **RAG 法规检索** | 基于 LangChain4j + 本机嵌入，对可配置 JSON 法规片段做向量检索 |
-| **事理图谱（可选）** | Neo4j 存储「案件—法条—判决」示例关系；默认关闭，开启后参与子图摘要 |
+| **事理图谱（可选）** | Neo4j 存储「案件—法条—判决」示例关系；由 **`legal.neo4j.enabled`** 控制，开启后参与子图摘要（部署见 **`docs/部署指南-零基础.md`**） |
 | **生成** | Ollama 聊天模型输出结构化 JSON：`answer`、`citations`、`preliminaryAnalysis`；并返回 `graphSummary` |
 | **前端** | Vue 3，**米橙色**主题；开发时通过 Vite 代理访问 `/api` |
 | **成本约束（PRD）** | 嵌入与推理须 **零付费方案**（本仓库约定为 **本机 Ollama**） |
@@ -95,12 +95,12 @@ sections_completed:
 
 **前置**：JDK 17、Maven、Node.js；本机安装 [Ollama](https://ollama.com) 并执行：`ollama pull qwen2.5:7b` 与 `ollama pull nomic-embed-text`。
 
-1. **后端**（仓库根目录 `legal-assistant`）  
-   `mvn spring-boot:run`  
+1. **后端**（仓库根目录；文档约定示例路径 **`D:\legal-assistant`**）  
+   `cd D:\legal-assistant` → `mvn spring-boot:run`  
    默认 `http://localhost:8080`。
 
 2. **前端**（另开终端）  
-   `cd frontend && npm install && npm run dev`  
+   `cd D:\legal-assistant\frontend && npm install && npm run dev`  
    浏览器打开终端提示地址（一般为 `http://localhost:5173`）。`vite.config.js` 已将 `/api` 代理到 `localhost:8080`。
 
 3. **RAG 索引（重要）**  
@@ -112,13 +112,14 @@ sections_completed:
    `GET http://localhost:8080/api/health`、`GET http://localhost:8080/api/rag/status`，确认 `fragmentCount > 0` 且无 `bootstrapError`（在索引就绪时）。
 
 5. **测试**  
-   - 后端：`mvn test` 应 **BUILD SUCCESS**。  
-   - 前端有改动时：`cd frontend && npm run build`（与 CI 一致）。
+   - 后端：在 **`D:\legal-assistant`**（示例路径）执行 `mvn test` 应 **BUILD SUCCESS**。  
+   - 前端有改动时：`cd D:\legal-assistant\frontend && npm run build`（与 CI 一致）。
 
 ### 1.4 仓库目录（关键路径）
 
 ```
-legal-assistant/
+D:\legal-assistant\   （示例根路径；与 README、部署文档约定一致）
+├── 启动方式.txt                   # 纯文本启动步骤（无 Markdown）
 ├── docs/                          # 需求、架构、环境、本文档
 ├── frontend/                      # Vue 3 + Vite（主界面见 src/App.vue）
 │   ├── index.html                 # meta/OG/JSON-LD 等（无界面变化）
@@ -389,8 +390,8 @@ legal-assistant/
 
 ### 8.2 接续开发约定
 
-- **每一批代码变更交付前**：后端 **`mvn test` 且 BUILD SUCCESS**。  
-- **涉及前端变更**：**`cd frontend && npm run build`**（与 `.github/workflows/ci.yml` 一致）。  
+- **每一批代码变更交付前**：在示例根目录 **`D:\legal-assistant`** 执行后端 **`mvn test` 且 BUILD SUCCESS**。  
+- **涉及前端变更**：**`cd D:\legal-assistant\frontend && npm run build`**（与 `.github/workflows/ci.yml` 一致）。  
 - Ollama/Neo4j **真机联调**以手工或接口验证为主；自动化不依赖付费云。
 
 ---
@@ -438,9 +439,11 @@ legal-assistant/
 | `docs/系统架构设计文档.md` | 架构基线 |
 | `docs/原需求文档.md` | 实习项目原始一句话需求 |
 | `docs/环境配置-VirtualBox与Neo4j.md` | Windows + 虚拟机 Neo4j |
+| `docs/部署指南-零基础.md` | Windows 零基础部署（命令与路径约定 **`D:\legal-assistant`**） |
+| `启动方式.txt`（仓库根目录） | 仅启动步骤的纯文本说明 |
 | `docs/project-context.md` | **本文档（接续开发）** |
 | `README.md` | 快速启动与指向本文档 §5.3 |
-| `_bmad/bmm/workflows/generate-project-context/`（若使用 BMAD） | 生成/维护 *project context* 的工作流与模板（本仓库 **法律助手代码** 在 `D:\work\legal-assistant`，BMAD 工具链可能在其他目录） |
+| `_bmad/bmm/workflows/generate-project-context/`（若使用 BMAD） | 生成/维护 *project context* 的工作流与模板（BMAD 工具链可能与项目不在同一目录） |
 
 ---
 
@@ -453,6 +456,7 @@ legal-assistant/
 | 2026-04-19 | health 增加 ragTopK/ragMinScore；RAG 落盘与 `embeddingStoreFile`；默认磁盘加载与 §5.3 |
 | 2026-04-19 | 接续开发手册：导读、快速上手、目录结构、数据流、与部署相关 RAG 策略合并 |
 | **2026-04-19** | **本版**：融合 BMAD *generate-project-context* 意图（**§0 代理速查**）；更新 **§3 现状**、**§6.3 `question`/`answeredAt`**、**§7 前端全量说明**、**§8.2 前端构建**、排障与变更记录；反映前端无障碍/SEO/错误文案等迭代 |
+| 2026-04-19 | 文档约定项目根路径 **`D:\legal-assistant`**；新增 **`docs/部署指南-零基础.md`**、根目录 **`启动方式.txt`**；更新 **README**、§1.3/§1.4、§12 文档索引与 Neo4j 表述 |
 
 ---
 

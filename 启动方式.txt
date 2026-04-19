@@ -1,0 +1,23 @@
+法律智能助手 启动方式
+
+项目文件夹：D:\legal-assistant
+
+前置（只需准备一次）：已安装 JDK 17、Maven、Node.js；已安装 Ollama，并已执行 ollama pull qwen2.5:7b 与 ollama pull nomic-embed-text。若使用 Neo4j 事理图谱，请先启动 VirtualBox 虚拟机内的 Neo4j，并保证 application.yml 中 legal.neo4j 与虚拟机网络一致。
+
+每次使用按顺序执行：
+
+1）确保 Ollama 已运行（本机可访问 http://localhost:11434）。
+
+2）打开 PowerShell，启动后端（保持窗口不关）：
+cd D:\legal-assistant
+mvn spring-boot:run
+
+3）再打开一个 PowerShell，启动前端：
+cd D:\legal-assistant\frontend
+npm install
+npm run dev
+（依赖未变更时，可省略 npm install。）
+
+4）在浏览器打开前端终端里提示的本地地址，一般为 http://localhost:5173
+
+首次克隆若无向量索引文件，需先按 docs\部署指南-零基础.md 完成 RAG 灌库或拷贝 data 目录后再按上述步骤启动。

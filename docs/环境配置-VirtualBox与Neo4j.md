@@ -2,6 +2,8 @@
 
 本文档记录本项目**当前约定**：在 **Windows 宿主机** 运行后端、前端与 Ollama；在 **VirtualBox 内的 Linux 虚拟机**（如 openEuler）中自行安装并运行 **Neo4j 图数据库**。与 `src/main/resources/application.yml` 中的配置项保持一致。
 
+**项目路径约定（与 README、`docs/部署指南-零基础.md` 一致）**：Windows 上仓库根目录示例为 **`D:\legal-assistant`**。最短启动命令见仓库根目录 **`启动方式.txt`**。
+
 ---
 
 ## 1. 架构分工
